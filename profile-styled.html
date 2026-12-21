@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title>
+
+    <!-- CSS METHOD 1: EXTERNAL CSS (rules are in style.css) -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- CSS METHOD 2: INTERNAL CSS (rules inside this <style> element) -->
+    <style>
+        /* GROUP SELECTOR */
+        strong, em {
+            color: #C45D82;
+        }
+
+        /* ELEMENT SELECTOR */
+        hr {
+            border: none;
+            border-top: 2px solid #C45D82;
+            max-width: 800px;
+            margin: 24px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CSS METHOD 3: INLINE CSS (style attribute on the element itself) -->
+    <h1 id="page-title" style="letter-spacing: 2px;">
+        About Me
+    </h1>
+
+    <!-- Jump links: each href matches the id of a section below -->
+    <nav aria-label="Jump to a section">
+        <a href="#program">Program</a>
+        <a href="#interests">Interests</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#enjoy">Enjoy</a>
+        <a href="#learn">Learn</a>
+        <a href="#funfact">Fun Fact</a>
+        <a href="#links">Links</a>
+    </nav>
+
+    <hr>
+
+    <section class="section" id="program">
+        <h2>My Program/Course</h2>
+        <p>
+            My current program in college is
+            <strong>Computer Science</strong>.
+        </p>
+    </section>
+
+    <hr>
+
+    <section class="section" id="interests">
+        <h2>My Interests</h2>
+        <p>
+            I am interested in
+            <strong>reading books and watching dramas</strong>.
+        </p>
+    </section>
+
+    <hr>
+
+    <section class="section" id="hobbies">
+        <h2>My Hobbies</h2>
+        <p>
+            In my free time, I like
+            <em>watching horror movies and solving word puzzles</em>.
+        </p>
+    </section>
+
+    <hr>
+
+    <section class="section" id="enjoy">
+        <h2>Something I Enjoy Doing</h2>
+        <p>
+            I enjoy <strong>singing</strong> even if I sound horrible.
+        </p>
+    </section>
+
+    <hr>
+
+    <section class="section" id="learn">
+        <h2>Things I Want to Learn</h2>
+        <p>
+            I really want to learn how to <em>write code</em> that can help me
+            not only in my academic endeavors but also in making useful things.
+        </p>
+    </section>
+
+    <hr>
+
+    <section class="section" id="funfact">
+        <h2>Fun Fact About Me</h2>
+        <p>
+            A fun fact about me is that I love playing with anything
+            that has a mosquito-like textured things
+        </p>
+    </section>
+
+    <hr>
+
+    <section class="section" id="links">
+        <h2>Know me More Here</h2>
+        <p>
+            <a href="https://www.facebook.com/share/1cgMuwASTT/">
+                Facebook
+            </a>
+        </p>
+
+        <p>
+            <a href="https://github.com">
+                Github
+            </a>
+        </p>
+    </section>
+
+    <footer>
+        <a href="#page-title">Back to top</a>
+    </footer>
+
+</body>
+</html>

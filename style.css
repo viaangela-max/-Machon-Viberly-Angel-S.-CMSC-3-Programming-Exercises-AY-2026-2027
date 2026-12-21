@@ -1,0 +1,176 @@
+/* SHARED COLORS AND SIZES
+   Set once here and reused, so the whole page stays consistent. */
+:root {
+    --plum: #873E5A;
+    --rose: #C45D82;
+    --blush: #FFF1F5;
+    --pink: #F3C6D6;
+    --cream: #F5E6CC;
+    --white: #FFFFFF;
+    --radius: 12px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* ELEMENT SELECTOR */
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background-color: var(--cream);
+    color: var(--plum);
+    margin: 0;
+    padding: 24px 16px;
+    line-height: 1.7;
+}
+
+/* ELEMENT SELECTOR */
+h2 {
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+/* GROUP SELECTOR */
+h1, h2, p {
+    line-height: 1.6;
+}
+
+/* ID SELECTOR */
+#page-title {
+    background-color: var(--plum);
+    color: var(--white);
+    font-size: 40px;
+    text-align: center;
+    padding: 30px 16px;
+    margin: 0 auto 20px;
+    max-width: 800px;
+    border-radius: var(--radius);
+}
+
+/* CLASS SELECTOR */
+.section {
+    background-color: var(--white);
+    max-width: 800px;
+    margin: 24px auto;
+    padding: 24px;
+    border-left: 6px solid var(--rose);
+    border-radius: var(--radius);
+}
+
+/* DESCENDANT SELECTOR */
+.section p {
+    margin: 0 0 10px;
+}
+
+/* PSEUDO-CLASS :target
+   The section chosen from the nav gets a pink background,
+   so the reader can see which topic is open. */
+.section:target {
+    background-color: var(--pink);
+    border-left-color: var(--plum);
+}
+
+/* PSEUDO-ELEMENT ::first-letter
+   The first letter of each section's text is slightly enlarged. */
+.section p:first-of-type::first-letter {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--rose);
+}
+
+/* PSEUDO-ELEMENT ::selection
+   Highlighted text uses colors from the page. */
+::selection {
+    background-color: var(--rose);
+    color: var(--white);
+}
+
+/* LINKS
+   Every link uses the same pill shape. The transparent border is
+   there so a visited link can show a colored border without the
+   layout shifting. */
+a {
+    display: inline-block;
+    background-color: var(--blush);
+    border: 2px solid transparent;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+/* LINK PSEUDO-CLASSES (order: link, visited, hover, active) */
+
+/* A link that has not been opened yet: light background, rose text */
+a:link {
+    color: var(--rose);
+}
+
+/* A link that has already been opened: darker pink background,
+   plum text, and a plum border, so it is easy to tell apart. */
+a:visited {
+    color: var(--plum);
+    background-color: var(--pink);
+    border-color: var(--plum);
+}
+
+/* The mouse is over the link (also applies to visited links) */
+a:hover {
+    color: var(--white);
+    background-color: var(--plum);
+    border-color: var(--plum);
+}
+
+/* The mouse button is held down on the link */
+a:active {
+    color: var(--white);
+    background-color: var(--rose);
+    border-color: var(--rose);
+}
+
+/* PSEUDO-CLASS :focus-visible
+   Keyboard users can see which link is selected. */
+a:focus-visible {
+    outline: 2px solid var(--plum);
+    outline-offset: 2px;
+}
+
+/* ATTRIBUTE SELECTOR ^= "#"
+   Links that jump within this page are smaller. */
+a[href^="#"] {
+    font-size: 15px;
+}
+
+/* ATTRIBUTE SELECTOR ^= "https"
+   Links that leave this page get an arrow. */
+a[href^="https"]::after {
+    content: " \2197";
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* FOOTER */
+footer {
+    max-width: 800px;
+    margin: 24px auto 0;
+    text-align: center;
+}
+
+/* SMALL SCREEN SUPPORT */
+@media (max-width: 600px) {
+    #page-title {
+        font-size: 30px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
